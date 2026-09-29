@@ -1,7 +1,10 @@
 <div class="speech-player">
+  <button id="tts-prev-btn" type="button" class="tts-nav-button" title="Önceki Paragraf">⏮</button>
   <button id="tts-btn" type="button" class="tts-button">
     <span id="tts-icon">▶</span> <span id="tts-label">Dinle</span>
   </button>
+  <button id="tts-next-btn" type="button" class="tts-nav-button" title="Sonraki Paragraf">⏭</button>
+  <button id="tts-speed-btn" type="button" class="tts-speed-button" title="Okuma Hızı">1x</button>
 </div>
 
 <script>
@@ -9,57 +12,132 @@
   const btn = document.getElementById('tts-btn');
   const icon = document.getElementById('tts-icon');
   const label = document.getElementById('tts-label');
+  const speedBtn = document.getElementById('tts-speed-btn');
+  const prevBtn = document.getElementById('tts-prev-btn');
+  const nextBtn = document.getElementById('tts-next-btn');
 
-  if (!btn) return;
-
-  if (!('speechSynthesis' in window)) {
-    btn.style.display = 'none';
+  if (!btn || !('speechSynthesis' in window)) {
+    if (btn) btn.style.display = 'none';
+    if (speedBtn) speedBtn.style.display = 'none';
+    if (prevBtn) prevBtn.style.display = 'none';
+    if (nextBtn) nextBtn.style.display = 'none';
     return;
   }
 
-  function getCleanArticleText() {
+  const speeds = [1, 1.25, 1.5, 2];
+  let currentSpeedIndex = 0;
+  let paragraphs = [];
+  let currentIndex = 0;
+  let isPlaying = false;
+
+  function getParagraphs() {
     const mainEl = document.querySelector('.content') || document.querySelector('main') || document.body;
-    const clone = mainEl.cloneNode(true);
-
-    const selectorsToRemove = ['pre', 'code', 'script', 'style', '.toc', '.backlinks', 'nav', 'header', 'footer', '.speech-player'];
-    selectorsToRemove.forEach(selector => {
-      clone.querySelectorAll(selector).forEach(el => el.remove());
+    // Makaledeki paragrafları ve başlıkları topla
+    const rawElements = Array.from(mainEl.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li'));
+    
+    // Filtrele: Görünmeyen veya okunmaması gereken alanları ayıkla
+    return rawElements.filter(el => {
+      if (el.closest('.speech-player, .backlinks, .toc, pre, code, nav, header, footer')) return false;
+      return el.innerText.trim().length > 0;
     });
+  }
 
-    return clone.innerText.trim();
+  function clearHighlights() {
+    paragraphs.forEach(p => p.classList.remove('tts-highlight'));
   }
 
   function stopSpeech() {
     window.speechSynthesis.cancel();
+    isPlaying = false;
     btn.classList.remove('is-playing');
     icon.textContent = '▶';
     label.textContent = 'Dinle';
-    btn.onclick = startSpeech;
+    clearHighlights();
   }
 
-  function startSpeech() {
+  function playParagraph(index) {
+    if (index < 0 || index >= paragraphs.length) {
+      stopSpeech();
+      return;
+    }
+
     window.speechSynthesis.cancel();
+    currentIndex = index;
+    isPlaying = true;
 
-    const text = getCleanArticleText();
-    if (!text) return;
+    clearHighlights();
+    const targetEl = paragraphs[currentIndex];
+    targetEl.classList.add('tts-highlight');
+    
+    // Sayfayı okunan paragrafa yumuşakça kaydır
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(targetEl.innerText);
     utterance.lang = 'tr-TR';
-    utterance.rate = 1.0;
+    utterance.rate = speeds[currentSpeedIndex];
 
-    utterance.onstart = () => {
-      btn.classList.add('is-playing');
-      icon.textContent = '⏹';
-      label.textContent = 'Durdur';
-      btn.onclick = stopSpeech;
+    btn.classList.add('is-playing');
+    icon.textContent = '⏹';
+    label.textContent = 'Durdur';
+
+    utterance.onend = () => {
+      if (isPlaying) {
+        playParagraph(currentIndex + 1); // Otomatik sonraki paragrafa geç
+      }
     };
 
-    utterance.onend = stopSpeech;
     utterance.onerror = stopSpeech;
-
     window.speechSynthesis.speak(utterance);
   }
 
-  btn.onclick = startSpeech;
+  // Paragraflara tıklama özelliği ekle
+  function initParagraphClick() {
+    paragraphs = getParagraphs();
+    paragraphs.forEach((p, idx) => {
+      p.style.cursor = 'pointer';
+      p.title = 'Dinlemek için tıklayın';
+      p.addEventListener('click', (e) => {
+        // Tıklanan şey link veya buton değilse başlat
+        if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+          playParagraph(idx);
+        }
+      });
+    });
+  }
+
+  // Buton Olayları
+  btn.onclick = () => {
+    if (isPlaying) {
+      stopSpeech();
+    } else {
+      if (paragraphs.length === 0) paragraphs = getParagraphs();
+      playParagraph(currentIndex);
+    }
+  };
+
+  nextBtn.onclick = () => {
+    if (paragraphs.length === 0) paragraphs = getParagraphs();
+    if (currentIndex < paragraphs.length - 1) {
+      playParagraph(currentIndex + 1);
+    }
+  };
+
+  prevBtn.onclick = () => {
+    if (paragraphs.length === 0) paragraphs = getParagraphs();
+    if (currentIndex > 0) {
+      playParagraph(currentIndex - 1);
+    }
+  };
+
+  speedBtn.onclick = () => {
+    currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
+    speedBtn.textContent = speeds[currentSpeedIndex] + 'x';
+    if (isPlaying) {
+      playParagraph(currentIndex);
+    }
+  };
+
+  // Sayfa yüklendiğinde tıklama dinleyicilerini bağla
+  setTimeout(initParagraphClick, 500);
 })();
 </script>
