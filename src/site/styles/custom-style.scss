@@ -8,42 +8,54 @@ body {
     }
 }
 
-/* Medium Tarzı Sesli Okuma Butonu */
+/* Medium Tarzı Player Kontrolleri */
 .speech-player {
   margin: 1.25rem 0;
   display: flex;
   align-items: center;
+  gap: 6px;
 }
 
-.tts-button {
+.tts-button, .tts-nav-button, .tts-speed-button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   padding: 6px 14px;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: -0.01em;
   color: var(--text-normal, #292929);
   background-color: var(--background-secondary, #f7f7f8);
   border: 1px solid var(--border-color, #e6e6e6);
   border-radius: 20px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s ease;
   line-height: 1;
   user-select: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
-.tts-button:hover {
+.tts-button {
+  gap: 8px;
+}
+
+.tts-nav-button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.tts-speed-button {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+}
+
+.tts-button:hover, .tts-nav-button:hover, .tts-speed-button:hover {
   background-color: var(--background-modifier-hover, #efefef);
   border-color: var(--border-color-hover, #d1d1d1);
   color: var(--text-accent, #000000);
   transform: translateY(-1px);
-}
-
-.tts-button:active {
-  transform: translateY(0);
 }
 
 .tts-button.is-playing {
@@ -55,24 +67,32 @@ body {
 .tts-button.is-playing:hover {
   background-color: #157013;
   border-color: #157013;
-  color: #ffffff;
 }
 
-#tts-icon {
-  font-size: 11px;
-  display: inline-block;
-  line-height: 1;
+/* O an okunan paragrafın vurgulanması */
+.tts-highlight {
+  border-left: 3px solid #1a8917 !important;
+  padding-left: 12px !important;
+  transition: all 0.3s ease;
+  background-color: rgba(26, 137, 23, 0.04);
+  border-radius: 0 4px 4px 0;
 }
 
 @media (prefers-color-scheme: dark) {
-  .tts-button {
+  .tts-button, .tts-nav-button, .tts-speed-button {
     color: var(--text-normal, #d1d5db);
     background-color: var(--background-secondary, #1e1e20);
     border-color: var(--border-color, #2e2e32);
   }
-  .tts-button:hover {
+  .tts-speed-button {
+    color: var(--text-muted, #9ca3af);
+  }
+  .tts-button:hover, .tts-nav-button:hover, .tts-speed-button:hover {
     background-color: var(--background-modifier-hover, #2a2a2e);
     color: #ffffff;
     border-color: #404045;
+  }
+  .tts-highlight {
+    background-color: rgba(26, 137, 23, 0.12);
   }
 }
