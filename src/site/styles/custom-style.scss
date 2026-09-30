@@ -138,13 +138,60 @@ body {
 }
 
 /* ============================================================
+   4. LOW-GLOW DM MODU TEMA KURALLARI (SAYFA RENK DEĞİŞİMİ)
+   ============================================================ */
+body.dm-mode {
+  background-color: #090606 !important;
+  color: #a89292 !important;
+
+  .content, main, article, .sidebar, .toc, .backlinks, header, footer {
+    background-color: #090606 !important;
+    color: #a89292 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #e63946 !important;
+    text-shadow: 0 0 6px rgba(230, 57, 70, 0.25);
+    border-bottom-color: #2d0e10 !important;
+  }
+
+  p, li, span, div, td, th {
+    color: #a89292 !important;
+  }
+
+  a {
+    color: #d65a5a !important;
+    text-decoration-color: #6b1d1d !important;
+
+    &:hover {
+      color: #ff8080 !important;
+    }
+  }
+
+  pre, code, blockquote, .callout {
+    background-color: #12090a !important;
+    border-color: #3d1214 !important;
+    color: #c49e9e !important;
+  }
+
+  hr, border, table, tr, th, td {
+    border-color: #240c0d !important;
+  }
+
+  ::selection {
+    background: #601215;
+    color: #ffffff;
+  }
+}
+
+/* ============================================================
    5. YÜZEN DM EKRANI PANELİ (FLOATING DM WIDGET)
    ============================================================ */
 .dm-widget-container {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 9999;
+  z-index: 2147483647; /* Her zaman en üst katmanda kalır */
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -175,7 +222,7 @@ body {
 .dm-widget-panel {
   display: none;
   position: absolute;
-  bottom: 50px;
+  bottom: 60px; /* Panel butonun üstünde hizalanır */
   right: 0;
   width: 320px;
   max-height: 480px;
@@ -186,6 +233,7 @@ body {
   padding: 14px;
   overflow-y: auto;
   color: #d1d5db;
+  z-index: 10000;
 
   &.open {
     display: block;
