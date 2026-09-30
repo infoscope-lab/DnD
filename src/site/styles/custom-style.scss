@@ -96,3 +96,35 @@ body {
     background-color: rgba(26, 137, 23, 0.12);
   }
 }
+/* DnD Özel Footer Stilleri */
+.dnd-custom-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color, #e6e6e6);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-muted, #6b7280);
+  line-height: 1.6;
+
+  .copyright {
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-normal, #292929);
+  }
+
+  .disclaimer {
+    margin: 0;
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .dnd-custom-footer {
+    border-top-color: var(--border-color, #2e2e32);
+
+    .copyright {
+      color: var(--text-normal, #d1d5db);
+    }
+  }
+}
