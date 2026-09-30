@@ -1,0 +1,24 @@
+<button id="dm-mode-btn" class="dm-mode-toggle" type="button" title="DM Modu (Göz Almayan Koyu Tema)">
+  <span class="dm-icon">🐉</span>
+  <span class="dm-label">DM Modu</span>
+</button>
+
+<script>
+(function () {
+  const dmBtn = document.getElementById('dm-mode-btn');
+  if (!dmBtn) return;
+
+  // Önceki tercihi hafızadan oku
+  const isDmMode = localStorage.getItem('dm-mode-active') === 'true';
+  if (isDmMode) {
+    document.body.classList.add('dm-mode');
+    dmBtn.classList.add('active');
+  }
+
+  dmBtn.addEventListener('click', () => {
+    const active = document.body.classList.toggle('dm-mode');
+    dmBtn.classList.toggle('active', active);
+    localStorage.setItem('dm-mode-active', active);
+  });
+})();
+</script>
