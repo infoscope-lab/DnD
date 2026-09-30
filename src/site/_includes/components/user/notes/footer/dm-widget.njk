@@ -1,0 +1,165 @@
+<!-- YÜZEN DM EKRANI BUTONU VE PANELİ -->
+<div id="dm-screen-widget" class="dm-widget-container">
+  <!-- Açma / Kapama Butonu -->
+  <button id="dm-widget-toggle" class="dm-widget-btn" type="button" title="DM Ekranını Aç/Kapat">
+    <span class="widget-icon">🛡️</span>
+    <span class="widget-title">DM Ekranı</span>
+  </button>
+
+  <!-- Sabit Yan Panel -->
+  <div id="dm-widget-panel" class="dm-widget-panel">
+    <div class="dm-panel-header">
+      <span>🐉 DM Hızlı Ekranı</span>
+      <button id="dm-widget-close" class="dm-close-btn">&times;</button>
+    </div>
+
+    <!-- Tab Butonları -->
+    <div class="dm-panel-tabs">
+      <button class="dm-tab-btn active" data-tab="dc-tab">DC</button>
+      <button class="dm-tab-btn" data-tab="dice-tab">Zar At</button>
+      <button class="dm-tab-btn" data-tab="conditions-tab">Durumlar</button>
+    </div>
+
+    <!-- TAB 1: DC TABLOSU -->
+    <div id="dc-tab" class="dm-tab-content active">
+      <table class="dm-table">
+        <thead>
+          <tr><th>Zorluk</th><th>DC</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Çok Kolay</td><td><strong>5</strong></td></tr>
+          <tr><td>Kolay</td><td><strong>10</strong></td></tr>
+          <tr><td>Orta</td><td><strong>15</strong></td></tr>
+          <tr><td>Zor</td><td><strong>20</strong></td></tr>
+          <tr><td>Çok Zor</td><td><strong>25</strong></td></tr>
+          <tr><td>Neredeyse İmkânsız</td><td><strong>30</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 2: GİZLİ ZAR AT -->
+    <div id="dice-tab" class="dm-tab-content">
+      <div class="dice-buttons">
+        <button class="dice-btn" data-dice="4">d4</button>
+        <button class="dice-btn" data-dice="6">d6</button>
+        <button class="dice-btn" data-dice="8">d8</button>
+        <button class="dice-btn" data-dice="10">d10</button>
+        <button class="dice-btn" data-dice="12">d12</button>
+        <button class="dice-btn dice-highlight" data-dice="20">d20</button>
+        <button class="dice-btn" data-dice="100">d100</button>
+      </div>
+
+      <div class="dice-result-box">
+        <div id="dice-result-val">-</div>
+        <div id="dice-result-log">Gizli DM zarı atmak için bir zara tıkla.</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HIZLI DURUM ÖZETLERİ -->
+    <div id="conditions-tab" class="dm-tab-content">
+      <input type="text" id="condition-search" class="dm-search-input" placeholder="Durum ara (Örn: Stunned)...">
+      
+      <div class="conditions-list">
+        <details class="condition-item">
+          <summary>Grappled (Yakalanmış)</summary>
+          <p>Hızı 0 olur. Grappler etkisiz kalırsa veya hedef savrulursa sona erer.</p>
+        </details>
+        
+        <details class="condition-item">
+          <summary>Prone (Yüzüstü)</summary>
+          <p>Saldırıları dezavantajlıdır. 5 feet içindeki saldırılar avantaja sahip olur, daha uzaktakiler dezavantajlıdır.</p>
+        </details>
+
+        <details class="condition-item">
+          <summary>Stunned (Sersemlemiş)</summary>
+          <p>Incapacitated olur, hareket edemez ve konuşamaz. Str/Dex kurtarma zarlarında başarısız olur. Saldırılar avantaja sahiptir.</p>
+        </details>
+
+        <details class="condition-item">
+          <summary>Incapacitated (Eylemsiz)</summary>
+          <p>Aksiyon alamaz ve Reaksiyon veremez.</p>
+        </details>
+
+        <details class="condition-item">
+          <summary>Restrained (Kısıtlanmış)</summary>
+          <p>Hızı 0 olur. Saldırıları ve Dex zarları dezavantajlıdır. Ona yapılan saldırılar avantajlıdır.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const widgetToggle = document.getElementById('dm-widget-toggle');
+  const widgetPanel = document.getElementById('dm-widget-panel');
+  const widgetClose = document.getElementById('dm-widget-close');
+  const tabBtns = document.querySelectorAll('.dm-tab-btn');
+  const tabContents = document.querySelectorAll('.dm-tab-content');
+
+  if (!widgetToggle || !widgetPanel) return;
+
+  // DM Ekranı Açıldığında Hem Paneli Aç Hem DM Modunu Aktif Et
+  widgetToggle.onclick = () => {
+    const isOpen = widgetPanel.classList.toggle('open');
+    
+    // Panel açıldığında DM Modu kapalıysa otomatik çalıştır
+    if (isOpen && !document.body.classList.contains('dm-mode')) {
+      document.body.classList.add('dm-mode');
+      localStorage.setItem('dm-mode-active', 'true');
+      
+      const headerDmBtn = document.getElementById('dm-mode-btn');
+      if (headerDmBtn) headerDmBtn.classList.add('active');
+    }
+  };
+
+  widgetClose.onclick = () => widgetPanel.classList.remove('open');
+
+  // Tab Geçişleri
+  tabBtns.forEach(btn => {
+    btn.onclick = () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      const targetTab = document.getElementById(btn.dataset.tab);
+      if (targetTab) targetTab.classList.add('active');
+    };
+  });
+
+  // Gizli Zar Atma Mantığı
+  const diceBtns = document.querySelectorAll('.dice-btn');
+  const resultVal = document.getElementById('dice-result-val');
+  const resultLog = document.getElementById('dice-result-log');
+
+  diceBtns.forEach(btn => {
+    btn.onclick = () => {
+      const sides = parseInt(btn.dataset.dice, 10);
+      const roll = Math.floor(Math.random() * sides) + 1;
+      
+      resultVal.textContent = roll;
+      resultLog.textContent = `Gizli DM Zarı (d${sides}): ${roll}`;
+
+      if (sides === 20 && roll === 20) {
+        resultVal.style.color = '#22c55e';
+      } else if (sides === 20 && roll === 1) {
+        resultVal.style.color = '#ef4444';
+      } else {
+        resultVal.style.color = 'inherit';
+      }
+    };
+  });
+
+  // Durum Arama Filtresi
+  const searchInput = document.getElementById('condition-search');
+  if (searchInput) {
+    searchInput.oninput = (e) => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('.condition-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    };
+  }
+})();
+</script>
