@@ -24,147 +24,11 @@
     return;
   }
 
-  // D&D Mekanikleri + Özel İsimler Listesi (Kesinlikle en-US Okunacaklar)
-  const dndCustomTerms = new Set([
-    // Kısaltmalar, Zar ve Genel Mekanikler
-    "dm", "gm", "hp", "ac", "pc", "npc", "cr", "dc", "xp", "d4", "d6", "d8", "d10", "d12", "d20", "d100",
-    "strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma", "str", "dex", "con", "int", "wis", "cha",
-    "saving", "throw", "ability", "check", "skill", "initiative", "proficiency", "advantage", "disadvantage", "inspiration",
-    "cantrip", "spell", "slot", "slots", "concentration", "counterspell", "fireball", "eldritch", "blast",
-
-    // Cüce (Dwarf) İsimleri & Klanları
-    "adrik", "alberich", "baern", "barendd", "brottor", "bruenor", "dain", "darrak", "delg", "eberk", "einkil", "fargrim", "flint",
-    "gardain", "harbek", "kildrak", "morgran", "orsik", "oskar", "rangrim", "rurik", "taklinn", "thoradin", "thorin", "tordek",
-    "traubon", "travok", "ulfgar", "veit", "vondal", "amber", "artin", "audhild", "bardryn", "dagnal", "diesa", "eldeth", "falkrunn",
-    "finellen", "gunnloda", "gurdis", "helja", "hlin", "kathra", "kristryd", "ilde", "liftrasa", "mardred", "riswynn", "sannl",
-    "torbera", "torgga", "vistra", "balderk", "battlehammer", "brawnanvil", "dankil", "fireforge", "frostbeard", "gorunn",
-    "holderhek", "ironfist", "loderr", "lutgehr", "rumnaheim", "strakein", "torunn", "ungart",
-
-    // Elf İsimleri & Aileleri
-    "ara", "bryn", "del", "eryn", "faen", "innil", "lael", "mella", "naill", "naeris", "phann", "rael", "rinn", "sai", "syllin",
-    "thia", "vall", "adran", "aelar", "aramil", "arannis", "aust", "beiro", "berrian", "carric", "enialis", "erdan", "erevan",
-    "galinndan", "hadarai", "heian", "himo", "immeral", "ivellios", "laucian", "mindartis", "paelias", "peren", "quarion",
-    "riardon", "rolen", "soveliss", "thamior", "tharivol", "theren", "varis", "adrie", "althaea", "anastrianna", "andraste",
-    "antinua", "bethrynna", "birel", "caelynn", "drusilia", "enna", "felosial", "ielenia", "jelenneth", "keyleth", "leshanna",
-    "lia", "meriele", "mialee", "naivara", "quelenna", "quillathe", "sariel", "shanairra", "shava", "silaqui", "theirastra",
-    "vadania", "valanthe", "xanaphia", "amakiir", "amastacia", "galanodel", "holimion", "ilphelkiir", "liadon", "meliamne",
-    "nai'lo", "siannodel", "xiloscient",
-
-    // Buçukluk (Halfling) İsimleri & Aileleri
-    "alton", "ander", "cade", "corrin", "eldon", "errich", "finnan", "garret", "lindal", "lyle", "merric", "milo", "osborn",
-    "perrin", "reed", "roscoe", "wellby", "andry", "bree", "callie", "cora", "euphemia", "jillian", "kithri", "lavinia", "lidda",
-    "merla", "nedda", "paela", "portia", "seraphina", "shaena", "trym", "vani", "verna", "brushgather", "goodbarrel", "greenbottle",
-    "high-hill", "hilltopple", "leagallow", "tealeaf", "thorngage", "tosscobble", "underbough",
-
-    // İnsan İsimleri & Soyisimleri (Calishite, Chondathan, Damaran, Illuskan, Mulan, Rashemi, Shou, Turami)
-    "aseir", "bardeid", "haseid", "khemed", "mehmen", "sudeiman", "zasheir", "atala", "ceidil", "hama", "jasmal", "meilil",
-    "seipora", "yasheira", "zasheida", "basha", "dumein", "jassan", "khalid", "mostana", "pashar", "rein", "darvin", "dorn",
-    "evendur", "gorstag", "grim", "helm", "malark", "morn", "randal", "stedd", "arveene", "esvele", "jhessail", "kerri", "lureene",
-    "miri", "rowan", "shandri", "tessele", "amblecrown", "buckman", "dundragon", "evenwood", "greycastle", "tallstag", "bor",
-    "fodel", "glar", "grigor", "igan", "ivor", "kosef", "mival", "orel", "pavel", "sergor", "alethra", "kara", "katernin", "mara",
-    "natali", "olma", "tana", "zora", "bersk", "chernin", "dotsk", "kulenov", "marsk", "nemetsk", "shemov", "starag", "blath",
-    "bran", "frath", "geth", "lander", "luth", "malcer", "stor", "taman", "urth", "amafrey", "betha", "cefrey", "kethra", "olga",
-    "silifrey", "westra", "brightwood", "helder", "hornraven", "lackman", "stormwind", "windrivver", "aoth", "bareris", "ehput-ki",
-    "kethoth", "mumed", "ramas", "so-kehur", "thazar-de", "urhur", "arizima", "chathi", "nephis", "nulara", "murithi", "sefris",
-    "thola", "umara", "zolis", "ankhalab", "anskuld", "fezim", "hahpet", "nathandem", "sepret", "uuthrakt", "borivik", "faurgar",
-    "jandar", "kanithar", "madislak", "ralmevik", "shaumar", "vladislak", "fyevarra", "hulmarra", "immith", "imzel", "navarra",
-    "shevarra", "tammith", "yuldra", "chergoba", "dyernina", "iltazyara", "murnyethara", "stayanoga", "ulmokina", "an", "chen",
-    "chi", "fai", "jiang", "jun", "lian", "long", "meng", "on", "shan", "shui", "wen", "bai", "chao", "jia", "lei", "mei", "qiao",
-    "tai", "chien", "huang", "kao", "kung", "lao", "ling", "pin", "shin", "sum", "tan", "wan", "anton", "diero", "marcon",
-    "pieron", "rimardo", "romero", "salazar", "umbero", "balama", "dona", "faila", "jalana", "luisa", "marta", "quara", "selise",
-    "vonda", "agosto", "astorio", "calabra", "domine", "falone", "marivaldi", "pisacar", "ramondo",
-
-    // Ejderha Soylu (Dragonborn) İsimleri & Klanları
-    "arjhan", "balasar", "bharash", "donaar", "ghesh", "heskan", "kriv", "medrash", "mehen", "nadarr", "pandjed", "patrin", "rhogar",
-    "shamash", "shedinn", "tarhun", "torinn", "akra", "biri", "daar", "farideh", "harann", "havilar", "jheri", "kava", "korinn",
-    "mishann", "nala", "perra", "raiann", "sora", "surina", "thava", "uadjit", "climber", "earbender", "leaper", "pious", "shieldbiter",
-    "zealous", "clethtinthiallor", "daardendrian", "delmirev", "drachedandion", "fenkenkabradon", "kepeshkmolik", "kerrhylon",
-    "kimbatuul", "linxakasendalor", "myastan", "nemmonis", "norixius", "ophinshtalajiir", "prexijandilin", "shestendeliath",
-    "turnuroth", "verthisathurgiesh", "yarjerit",
-
-    // Yarı-Ork (Half-Orc) İsimleri
-    "dench", "feng", "gell", "henk", "holg", "imsh", "keth", "krusk", "mhurren", "ront", "shump", "thokk", "baggi", "emen",
-    "engong", "kansif", "myev", "neega", "ovak", "ownka", "shautha", "sutha", "vola", "volen", "yevelda",
-
-    // Kravat/Tiefling İsimleri & Erdem İsimleri
-    "akmenos", "amnon", "barakas", "damakos", "ekemon", "iados", "kairon", "leucis", "melech", "mordai", "morthos", "pelaios",
-    "skamos", "therai", "akta", "anakis", "bryseis", "criella", "damaia", "ea", "kallista", "lerissa", "makaria", "nemeia",
-    "orianna", "phelaia", "rieta", "art", "carrion", "chant", "creed", "despair", "excellence", "fear", "glory", "hope", "ideal",
-    "music", "nowhere", "open", "poetry", "quest", "random", "reverence", "sorrow", "temerity", "torment", "weary",
-
-    // Cüce-Cin (Gnome) İsimleri, Klanları ve Lakapları
-    "alston", "alvyn", "boddynock", "brocc", "burgell", "dimble", "erky", "fonkin", "frug", "gerbo", "gimble", "glim", "jebeddo",
-    "kellen", "namfoodle", "orryn", "roondar", "seebo", "sindri", "warryn", "wrenn", "zook", "bimpnottin", "breena", "caramip",
-    "carlin", "donella", "duvamil", "ella", "ellyjobell", "ellywick", "lilli", "loopmottin", "lorilla", "mardnab", "nissa", "nyx",
-    "oda", "orla", "roywyn", "shamil", "waywocket", "zanna", "beren", "daergel", "folkor", "garrick", "nackle", "murnig", "ningel",
-    "raulnor", "scheppen", "timbers", "turen", "aleslosh", "ashhearth", "badger", "cloak", "doublelock", "filchbatter", "fnipper",
-    "ku", "nim", "oneshoe", "pock", "sparklegem", "stumbleduck"
-  ]);
-
   const speeds = [0.5, 1, 1.25, 1.5, 1.75, 2];
-  let currentSpeedIndex = 1; // 1x varsayılan hız olarak başlar (dizideki 1. indeks)
+  let currentSpeedIndex = 1;
   let paragraphs = [];
   let currentIndex = 0;
   let isPlaying = false;
-
-  // Kelime Bazlı Dinamik Algılama
-  function isEnglishWord(rawWord) {
-    const clean = rawWord.toLowerCase().replace(/[^a-z0-9çğıöşü-]/g, "");
-    if (!clean) return false;
-
-    // 1. D&D Terim / İsim Listesindeyse KESİNLİKLE İNGİLİZCE OKU
-    if (dndCustomTerms.has(clean)) return true;
-
-    // 2. Türkçe karakter barındırıyorsa Türkçe kabul et
-    if (/[çğıöşü]/.test(clean)) return false;
-
-    // 3. Türkçe alfabede olmayan karakterler varsa İngilizce
-    if (/[qwx]/.test(clean)) return true;
-
-    // 4. İngilizceye özgü harf çiftleri
-    const englishClusters = /(th|wh|ph|sh|ch|ck|gh|qu|wr|kn|ee|ea|oo|ou|oa|ai|ui)/;
-    if (englishClusters.test(clean)) return true;
-
-    // 5. İngilizceye özgü ekler
-    const englishSuffixes = /(tion|sion|ment|ness|less|able|ible|ing|ware|tech|script|type|like|ed|ct|pt)$/;
-    if (englishSuffixes.test(clean)) return true;
-
-    return false;
-  }
-
-  // Metni Algılanan Dillerine Göre Parçalara Bölme
-  function parseLanguageChunks(text) {
-    const tokens = text.split(/(\s+|[.,!?:;"()])/);
-    const chunks = [];
-    let currentChunkText = "";
-    let currentLang = "tr-TR";
-
-    tokens.forEach(token => {
-      if (!token) return;
-      const cleanToken = token.toLowerCase().trim().replace(/[^a-z0-9çğıöşü-]/g, "");
-      
-      let tokenLang = currentLang;
-      if (cleanToken.length > 0) {
-        tokenLang = isEnglishWord(cleanToken) ? "en-US" : "tr-TR";
-      }
-
-      if (tokenLang === currentLang) {
-        currentChunkText += token;
-      } else {
-        if (currentChunkText) {
-          chunks.push({ text: currentChunkText, lang: currentLang });
-        }
-        currentChunkText = token;
-        currentLang = tokenLang;
-      }
-    });
-
-    if (currentChunkText) {
-      chunks.push({ text: currentChunkText, lang: currentLang });
-    }
-
-    return chunks.filter(c => c.text.trim().length > 0);
-  }
 
   function getParagraphs() {
     const mainEl = document.querySelector('.content') || document.querySelector('main') || document.body;
@@ -208,40 +72,22 @@
     // Sayfayı okunan paragrafa yumuşakça kaydır
     targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+    const utterance = new SpeechSynthesisUtterance(targetEl.innerText);
+    utterance.lang = 'tr-TR';
+    utterance.rate = speeds[currentSpeedIndex];
+
     btn.classList.add('is-playing');
     icon.textContent = '⏹';
     label.textContent = 'Durdur';
 
-    // Paragrafı dillerine göre parçalayarak okut
-    const chunks = parseLanguageChunks(targetEl.innerText);
-
-    if (chunks.length === 0) {
-      playParagraph(currentIndex + 1);
-      return;
-    }
-
-    chunks.forEach((chunk, chunkIdx) => {
-      const utterance = new SpeechSynthesisUtterance(chunk.text);
-      utterance.lang = chunk.lang;
-      utterance.rate = speeds[currentSpeedIndex];
-
-      // Sadece son parça bittiğinde otomatik sonraki paragrafa geç
-      if (chunkIdx === chunks.length - 1) {
-        utterance.onend = () => {
-          if (isPlaying) {
-            playParagraph(currentIndex + 1);
-          }
-        };
+    utterance.onend = () => {
+      if (isPlaying) {
+        playParagraph(currentIndex + 1); // Otomatik sonraki paragrafa geç
       }
+    };
 
-      utterance.onerror = () => {
-        if (isPlaying && chunkIdx === chunks.length - 1) {
-          stopSpeech();
-        }
-      };
-
-      window.speechSynthesis.speak(utterance);
-    });
+    utterance.onerror = stopSpeech;
+    window.speechSynthesis.speak(utterance);
   }
 
   // Paragraflara tıklama özelliği ekle
