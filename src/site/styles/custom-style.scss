@@ -144,22 +144,24 @@ body.dm-mode {
   background-color: #090606 !important;
   color: #a89292 !important;
 
-  .content, main, article, .sidebar, .toc, .backlinks, header, footer {
+  .content, main, article, .toc, .backlinks, footer {
     background-color: #090606 !important;
     color: #a89292 !important;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  .content h1, .content h2, .content h3, .content h4, .content h5, .content h6,
+  main h1, main h2, main h3, main h4, main h5, main h6 {
     color: #e63946 !important;
     text-shadow: 0 0 6px rgba(230, 57, 70, 0.25);
     border-bottom-color: #2d0e10 !important;
   }
 
-  p, li, span, div, td, th {
+  .content p, .content li, .content td, .content th,
+  main p, main li, main td, main th {
     color: #a89292 !important;
   }
 
-  a {
+  .content a, main a {
     color: #d65a5a !important;
     text-decoration-color: #6b1d1d !important;
 
@@ -174,7 +176,7 @@ body.dm-mode {
     color: #c49e9e !important;
   }
 
-  hr, border, table, tr, th, td {
+  hr, table, tr, th, td {
     border-color: #240c0d !important;
   }
 
@@ -191,7 +193,7 @@ body.dm-mode {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  z-index: 2147483647; /* Her zaman en üst katmanda kalır */
+  z-index: 2147483647;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -222,7 +224,7 @@ body.dm-mode {
 .dm-widget-panel {
   display: none;
   position: absolute;
-  bottom: 60px; /* Panel butonun üstünde hizalanır */
+  bottom: 60px;
   right: 0;
   width: 320px;
   max-height: 480px;
