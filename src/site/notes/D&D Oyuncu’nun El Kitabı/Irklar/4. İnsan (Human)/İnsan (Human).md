@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/4-insan-human/insan-human/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/4-insan-human/insan-human/","noteIcon":"","created":"2026-09-30T00:19:02.000+03:00","dg-note-properties":{}}
 ---
 
 

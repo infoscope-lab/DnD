@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/9-tiefling/tiefling/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/9-tiefling/tiefling/","noteIcon":"","created":"2026-09-30T00:27:14.000+03:00","dg-note-properties":{}}
 ---
 
 

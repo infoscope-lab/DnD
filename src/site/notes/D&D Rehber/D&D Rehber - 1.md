@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-rehber/d-and-d-rehber-1/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-rehber/d-and-d-rehber-1/","noteIcon":"","created":"2026-09-29T01:35:27.055+03:00","dg-note-properties":{}}
 ---
 
 Karakter Kağıdı Hazırlama 1.BölümYazının içinde yazdığım görseller (Ek 1.1 vs) ektedir.

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/7-yari-elf/yari-elfler/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/7-yari-elf/yari-elfler/","noteIcon":"","created":"2026-09-30T00:24:40.000+03:00","dg-note-properties":{}}
 ---
 
 

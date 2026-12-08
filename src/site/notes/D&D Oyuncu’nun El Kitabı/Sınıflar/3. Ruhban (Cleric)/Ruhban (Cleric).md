@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/3-ruhban-cleric/ruhban-cleric/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/3-ruhban-cleric/ruhban-cleric/","noteIcon":"","created":"2026-09-30T00:36:55.224+03:00","dg-note-properties":{}}
 ---
 
 Kolları ve gözleri güneşe yükselmiş, dudaklarında bir dua ile bir elf, savaş yorgunu yoldaşlarını iyileştirmek için dışarı taşan içsel bir ışıkla parlamaya başlar.

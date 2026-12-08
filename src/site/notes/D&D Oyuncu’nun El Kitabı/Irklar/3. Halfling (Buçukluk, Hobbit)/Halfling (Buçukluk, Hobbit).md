@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/3-halfling-bucukluk-hobbit/halfling-bucukluk-hobbit/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/3-halfling-bucukluk-hobbit/halfling-bucukluk-hobbit/","noteIcon":"","created":"2026-09-30T00:13:12.000+03:00","dg-note-properties":{}}
 ---
 
 

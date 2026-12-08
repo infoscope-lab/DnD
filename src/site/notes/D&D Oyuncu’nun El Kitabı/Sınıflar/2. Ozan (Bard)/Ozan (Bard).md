@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/2-ozan-bard/ozan-bard/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/2-ozan-bard/ozan-bard/","noteIcon":"","created":"2026-09-30T00:35:59.769+03:00","dg-note-properties":{}}
 ---
 
 Unutulmuş bir harabedeki kadim bir anıtın üzerinde parmaklarını gezdirirken mırıldanan dayanıklı deri zırhlı bir yarı-elf, şarkısının büyüsüyle zihnine hücum eden bir bilgi bulur; anıtı inşa eden insanlara ve tasvir ettiği mistik destana dair bir bilgi.

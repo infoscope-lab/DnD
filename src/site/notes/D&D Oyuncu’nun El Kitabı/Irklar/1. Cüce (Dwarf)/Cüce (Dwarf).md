@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/1-cuece-dwarf/cuece-dwarf/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/1-cuece-dwarf/cuece-dwarf/","noteIcon":"","created":"2026-09-29T23:41:52.000+03:00","dg-note-properties":{}}
 ---
 
 

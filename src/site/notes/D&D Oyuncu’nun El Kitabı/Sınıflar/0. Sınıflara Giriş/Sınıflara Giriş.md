@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/0-siniflara-giris/siniflara-giris/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/0-siniflara-giris/siniflara-giris/","noteIcon":"","created":"2026-09-30T00:35:14.000+03:00","dg-note-properties":{}}
 ---
 
 MACERACILAR, başkalarının asla cesaret edemeyeceği bir hayata heyecan arzusuyla sürüklenen OLAĞANÜSTÜ İNSANLARDIR. Onlar, dünyadaki karanlık yerleri keşfetmeye ve daha alt mertebedeki kadın ve erkeklerin göğüs geremeyeceği zorlukların üstesinden gelmeye zorunlu kılınmış kahramanlardır.

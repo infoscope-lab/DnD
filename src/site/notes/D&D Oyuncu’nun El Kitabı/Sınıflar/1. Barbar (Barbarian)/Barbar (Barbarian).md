@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/1-barbar-barbarian/barbar-barbarian/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/siniflar/1-barbar-barbarian/barbar-barbarian/","noteIcon":"","created":"2026-09-30T00:35:40.754+03:00","dg-note-properties":{}}
 ---
 
 Uzun boylu bir insan kabile üyesi, kürklerle kaplı ve baltasını kaldırmış hâlde bir kar fırtınasının içinde yürümektedir. Halkının sığın eline el koymaya cüret eden buz devine doğru hücum ederken kahkahalar atar.

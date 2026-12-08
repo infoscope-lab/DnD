@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/5-ejderhadogan-dragonborn/ejderhadogan-dragonborn/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/5-ejderhadogan-dragonborn/ejderhadogan-dragonborn/","noteIcon":"","created":"2026-09-30T00:20:51.000+03:00","dg-note-properties":{}}
 ---
 
 

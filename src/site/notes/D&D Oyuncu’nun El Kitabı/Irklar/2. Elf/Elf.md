@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/2-elf/elf/","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/d-and-d-oyuncu-nun-el-kitabi/irklar/2-elf/elf/","noteIcon":"","created":"2026-09-29T23:45:34.000+03:00","dg-note-properties":{}}
 ---
 
 
