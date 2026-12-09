@@ -13,8 +13,8 @@
         "src/plugins/giscus-comments/templates/comments.njk"
       ],
       "settings": {
-        "repo": "infoscope-lab/dnd-rehber",
-        "repoId": "",
+        "repo": "infoscope-lab/DnD",
+        "repoId": "R_kgDOUxYfFA",
         "category": "Announcements",
         "categoryId": "",
         "theme": "preferred_color_scheme",
